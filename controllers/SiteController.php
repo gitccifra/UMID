@@ -8,6 +8,8 @@ use yii\web\Controller;
 use yii\filters\VerbFilter;
 use app\models\LoginForm;
 use app\models\ContactForm;
+use app\models\UMIDHeader;
+use app\models\User;
 
 class SiteController extends Controller
 {
@@ -58,14 +60,18 @@ class SiteController extends Controller
      *
      * @return string
      */
-    public function actionIndex()
+    public function actionIndex($message='notedited')
     {
-        $member = new \app\models\Member();
-        $countAll = $member->getMemberCount(0, 0, 'All');
-        $countLastYear = $member->getMemberCount("2017-01-01", "2017-12-31");
+       // $member = new \app\models\Member();
+       // $countAll = $member->getMemberCount(0, 0, 'All');
+        //$countLastYear = $member->getMemberCount("2017-01-01", "2017-12-31");
+        
+    	$members = UMIDHeader::find()->count();
+    	
         return $this->render('index',[
-            'countAll'      => $countAll,
-            'countLastYear' => $countLastYear
+        	'countAll'      => $members,
+            'countLastYear' => 45,
+        	'message' => $message
         ]);
     }
 
@@ -107,6 +113,38 @@ class SiteController extends Controller
         Yii::$app->getSession()->destroy();
         
         return $this->goHome();
+    }
+    
+    public function actionChangePassword()
+    {
+    	$model = User::findOne(\Yii::$app->user->identity->id);
+    	$model->prevPassword = $model->password;
+    			
+    	if ($model->load(Yii::$app->request->post())) {
+    		
+    		$model->password = $model->newPassword;
+    		$model->scenario = 'change_pass';
+    		
+    		if($model->save())
+    			return $this->redirect(['index', 'message' => 'edited']);
+    		
+    		else
+    		{
+    			return $this->render('changepassword', [
+    					'model' => $model,
+    			]);
+    		}
+    		
+    		
+    	} else {
+    		
+    		return $this->render('changepassword', [
+    				'model' => $model,
+    		]);
+    	}
+    	
+    	
+    	
     }
 
     /**

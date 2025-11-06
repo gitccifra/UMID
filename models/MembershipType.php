@@ -5,12 +5,10 @@ namespace app\models;
 use Yii;
 
 /**
- * This is the model class for table "membership_type".
+ * This is the model class for table "MembershipType".
  *
- * @property integer $id
- * @property string $description
- *
- * @property Member[] $members
+ * @property integer $TypeOfMembeship
+ * @property string $Description
  */
 class MembershipType extends \yii\db\ActiveRecord
 {
@@ -19,7 +17,7 @@ class MembershipType extends \yii\db\ActiveRecord
      */
     public static function tableName()
     {
-        return 'membership_type';
+        return 'MembershipType';
     }
 
     /**
@@ -28,8 +26,8 @@ class MembershipType extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['description'], 'required'],
-            [['description'], 'string', 'max' => 25],
+            [['Description'], 'required'],
+            [['Description'], 'string'],
         ];
     }
 
@@ -39,16 +37,8 @@ class MembershipType extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'description' => 'Description',
+            'TypeOfMembeship' => 'Type Of Membeship',
+            'Description' => 'Description',
         ];
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getMembers()
-    {
-        return $this->hasMany(Member::className(), ['member_type_id' => 'id']);
     }
 }

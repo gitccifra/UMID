@@ -8,7 +8,8 @@ import 'element-ui/lib/theme-chalk/index.css'
 import locale from 'element-ui/lib/locale/lang/en'
 import EventDispatcher from './service/EventDispatcher'
 import swal from 'sweetalert2'
-
+import VueTheMask from 'vue-the-mask'
+import vueNumeralFilterInstaller from 'vue-numeral-filter'
 
 axios.defaults.headers.common['X-CSRF-TOKEN'] = window.Yii.csrfToken;
 axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
@@ -16,10 +17,17 @@ axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 Vue.prototype.$API = API
 Vue.prototype.$EventDispatcher = new EventDispatcher()
 Vue.prototype.$baseUrl = window.Yii.baseUrl
+Vue.prototype.$activeBranch = window.Yii.activeBranch
 Vue.prototype.$swal = swal
 
+
+
 Vue.use(Element, { size: 'mini', locale });
+Vue.use(vueNumeralFilterInstaller);
 
 const app = new Vue({
     el: '#vue-app'
 });
+
+
+

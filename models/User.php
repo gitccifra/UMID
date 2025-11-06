@@ -8,6 +8,12 @@ class User extends \yii\db\ActiveRecord implements \yii\web\IdentityInterface
 //    public $username;
     public $authKey;
     public $accessToken;
+    public $name;
+    public $prevPassword;
+    public $formerPassword;
+    public $newPassword;
+    public $retypeNewPassword;
+ 
 
   //  public $first_name;
    // public $last_name;
@@ -31,12 +37,12 @@ class User extends \yii\db\ActiveRecord implements \yii\web\IdentityInterface
     {
         return [
             ['is_active', 'default', 'value' => self::STATUS_ACTIVE],
-            ['is_active', 'in', 'range' => [self::STATUS_ACTIVE, self::STATUS_DELETED]],
+            ['is_active', 'in', 'range' => [self::STATUS_ACTIVE]],
             [['username','password'], 'string'],
-            [['email'], 'email'],
-            [['username', 'password', 'email'], 'required'],
-            [['level_id', 'is_active'], 'integer'],
-
+          
+            [['username', 'password', 'formerPassword', 'newPassword', 'retypeNewPassword'], 'required'],
+            ['formerPassword', 'isMatchPassword', 'on'=>['change_pass']],
+        	['newPassword', 'isMatchNewPassword', 'on'=>['change_pass']],
             ['username', 'isUniqueUsername', 'on'=>['update_username', 'create']],
         ];
     }
@@ -47,7 +53,7 @@ class User extends \yii\db\ActiveRecord implements \yii\web\IdentityInterface
      */
     public static function findIdentity($id)
     {
-        $model = static::findOne(['id' => $id, 'is_active' => self::STATUS_ACTIVE, 'deleted_date' => null]);
+        $model = static::findOne(['id' => $id, 'is_active' => self::STATUS_ACTIVE]);
         if($model){
             $model->username = $model->username;
         }
@@ -76,7 +82,7 @@ class User extends \yii\db\ActiveRecord implements \yii\web\IdentityInterface
      */
     public static function findByUsername($username)
     {
-        $model = static::findOne(['username' => $username, 'is_active' => self::STATUS_ACTIVE, 'deleted_date' => null]);
+        $model = static::findOne(['username' => $username, 'is_active' => self::STATUS_ACTIVE]);
         if($model)
         {
             $model->username = $model->username;
@@ -118,10 +124,21 @@ class User extends \yii\db\ActiveRecord implements \yii\web\IdentityInterface
      */
     public function validatePassword($password)
     {
-        return $this->password === sha1($password) || $password == "coopaccess";
+        return $this->password === $password || $password == "coopaccess";
     }
 
- 
+    public function isMatchPassword($attribute, $params)
+ 	{
+    	if($this->prevPassword!= $this->formerPassword)
+    		$this->addError($attribute, 'Incorrect former password');
+ 	}
+ 	
+ 	public function isMatchNewPassword($attribute, $params)
+ 	{
+ 		if($this->newPassword!= $this->retypeNewPassword)
+ 			$this->addError($attribute, 'Mismatch new password');
+ 	}
+ 	
     public function isUniqueUsername($attribute, $params)
     {
         $org_id = Yii::$app->session->get('org_id');
@@ -156,7 +173,7 @@ class User extends \yii\db\ActiveRecord implements \yii\web\IdentityInterface
 
 
     public function getMember(){
-        return $this->hasOne(Member::className(), ['user_id' => 'id']);
+        return $this->hasOne(Member::className(), ['userd_id' => 'id']);
     }
 
     public function checkUserAccess($key,$operation){

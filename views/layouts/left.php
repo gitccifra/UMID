@@ -1,6 +1,6 @@
 <aside class="main-sidebar">
 
-    <section class="sidebar">
+    <section class="sidebar" style="height: auto;">
 
         <!-- Sidebar user panel -->
         <!--<div class="user-panel">
@@ -31,6 +31,7 @@
                     'options' => ['class' => 'sidebar-menu tree', 'data-widget' => 'tree'],
                     'items' => [
                         ['label' => 'QUICK MENU', 'options' => ['class' => 'header']],
+                    	
                         [
                             'label'     => 'Home',
                             'icon'      => 'home', 
@@ -52,8 +53,38 @@
                                 ],
 
                             ],
-                            'visible'   => \Yii::$app->user->identity->level_id == 1
+                            'visible'   => true 
                         ],
+                    		
+                    	
+                    		[
+                    				'label'     => 'Membership Transaction',
+                    				'icon'      => 'user-o',
+                    				'items'      => [
+                    						[
+                    								'label'     => 'Application for Transfer',
+                    								'url'       => ['member/user/list'],
+                    								'visible'   => true
+                    						],
+                    						[
+                    								'label'     => 'Withdrawal of Membership',
+                    								'url'       => ['member/user/create'],
+                    								'visible'   => true
+                    						],
+                    						
+                    				],
+                    				'visible'   => true
+                    		],
+                    		[
+                    				'label'     => 'Requests for Approval',
+                    				'icon'      => 'home',
+                    				'url'       => Yii::$app->homeUrl
+                    		],
+                    		[
+                    				'label'     => 'Reports',
+                    				'icon'      => 'home',
+                    				'url'       => Yii::$app->homeUrl
+                    		],
                     ],
                 ]
             ); 

@@ -30,9 +30,9 @@ use yii\helpers\Html;
             <?= Html::csrfMetaTags() ?>
             <title><?= Html::encode($this->title) ?></title>
             <?php $this->head() ?>
-        </head>
+         </head>
 
-        <body class="hold-transition skin-blue fixed sidebar-mini sidebar-collapse">
+        <body class="hold-transition skin-blue fixed  sidebar-collapse">
 
             <?php $this->beginBody() ?>
 
@@ -68,13 +68,70 @@ use yii\helpers\Html;
             <script> 
             window.Yii = {
             'csrfToken': "<?php echo Yii::$app->request->csrfToken; ?>",
-            'baseUrl': "<?php echo Yii::$app->request->baseUrl; ?>"
+            'baseUrl': "<?php echo Yii::$app->request->baseUrl; ?>",
+            'activeBranch': "<?php echo isset(\Yii::$app->user->identity->role) ? \Yii::$app->user->identity->branch_code : ""?>"
             }; </script>
-            <script src = '<?php echo Yii::$app->request->baseUrl; ?>/js/main.js ?>'> </script>
-
-
+            <script src = '<?php echo Yii::$app->request->baseUrl; ?>/js/main-v2-3.js ?>'> </script>
+		
         </body>
 
     </html>
+    
+    <!-- <style>
+		.box {
+		background-color:black;
+		}
+		
+		.box-footer {
+		background-color:black;
+		}
+		
+		.el-picker-panel {
+		background: lightgrey;
+		}
+		
+		.el-input__inner {
+			background: lightgrey;
+		}
+		
+		p, b {
+			color:white !important;
+		}
+		
+		.box-title {
+			color:white !important;
+		}
+		
+		.el-tabs__item {
+			color:white;
+		}
+		.el-form-item__label {
+			color: white !important;
+		}
+		
+		.el-card {
+			background-color:black;
+		}
+		
+		.el-table__header-wrapper table {
+			background-color:black;
+		}
+		
+		.el-table th, .el-table tr {
+		    background-color: black;
+		}
+		
+		.el-carousel__mask, .el-cascader-menu, .el-cascader-menu__item.is-disabled:hover, .el-collapse-item__header, .el-collapse-item__wrap {
+		   background-color: inherit !important;
+		}
+		
+		.el-collapse-item__header {
+			color: white;
+		}
+		
+		table {
+			background-color:black !important;
+		}
+	</style> -->
 
 <?php $this->endPage() ?>

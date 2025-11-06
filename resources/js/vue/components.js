@@ -1,32 +1,60 @@
 import Vue from 'vue'
 
-import MemberForm from './components/Member/MemberForm.vue'
-Vue.component('member-form', MemberForm)
-
-import MemberView from './components/Member/MemberView.vue'
-Vue.component('member-view', MemberView)
-
-import ShareAccountForm from './components/Shareaccounts/ShareAccountForm.vue'
-Vue.component('share-account-form', ShareAccountForm)
 
 
-import SearchMember from './components/General/SearchMember.vue'
-Vue.component('search-member', SearchMember)
+import UmidUpdateForm from './components/Umidheader/UmidUpdateForm.vue'
+Vue.component('umid-update-form', UmidUpdateForm)
 
-import PermissionSettings from './components/Settings/PermissionSettings.vue'
-Vue.component('permission-settings', PermissionSettings)
+import ViewHeaderUpdate from './components/Umidheader/ViewHeaderUpdate.vue'
+Vue.component('view-header-update', ViewHeaderUpdate)
 
-//Savings
-import SavingsDepositForm from './components/Savings/SavingsDepositForm.vue'
-Vue.component('savings-deposit-form', SavingsDepositForm)
+import HeaderUpdateDetails from './components/Umidheader/HeaderUpdateDetails.vue'
+Vue.component('header-update-details', HeaderUpdateDetails)
 
-import SavingsAccountCreate from './components/Savings/SavingsAccountCreate.vue'
-Vue.component('savings-account-create', SavingsAccountCreate)
+import IdUpdateDetails from './components/Umidheader/IdUpdateDetails.vue'
+Vue.component('id-update-details', IdUpdateDetails)
 
-//Time Deposit
-import TimeDepositCreate from './components/TimeDeposit/TimeDepositCreate.vue'
-Vue.component('time-deposit-create', TimeDepositCreate)
+import ShowBranchUpdates from './components/Umidheader/ShowBranchUpdates.vue'
+Vue.component('show-branch-updates', ShowBranchUpdates)
 
-//Loan
-import LoanEvaluation from './components/Loan/LoanEvaluation.vue'
-Vue.component('loan-evaluation', LoanEvaluation)
+import FamUpdateDetails from './components/Umidheader/FamUpdateDetails.vue'
+Vue.component('fam-update-details', FamUpdateDetails)
+
+import VehicleUpdateDetails from './components/Umidheader/VehicleUpdateDetails.vue'
+Vue.component('vehicle-update-details', VehicleUpdateDetails)
+
+import StateOfAccounts from './components/Umidheader/StateOfAccounts.vue'
+Vue.component('state-of-accounts', StateOfAccounts)
+
+import CameraTest from './components/Umidheader/CameraTest.vue'
+Vue.component('camera-test', CameraTest)
+
+import SelectDependent from './components/Umidheader/SelectDependent.vue'
+Vue.component('select-dependent', SelectDependent)
+
+
+import UmidForm from './components/Umidheader/UmidForm.vue'
+Vue.component('umid-form', UmidForm)
+
+
+
+import GetLocation from './components/Umidheader/GetLocation.vue'
+Vue.component('get-location', GetLocation)
+
+import GetPsoc from './components/Umidheader/GetPsoc.vue'
+Vue.component('get-psoc', GetPsoc)
+
+import BranchAccounts from './components/Umidheader/BranchAccounts.vue'
+Vue.component('branch-accounts', BranchAccounts)
+
+import AddBranchAccount from './components/Umidheader/AddBranchAccount.vue'
+Vue.component('add-branch-account', AddBranchAccount)
+
+import UpdateStatus from './components/Umidheader/UpdateStatus.vue'
+Vue.component('update-status', UpdateStatus)
+
+
+import UmidProfileApproval from './components/Umidheader/UmidProfileApproval.vue'
+Vue.component('umid-profile-approval', UmidProfileApproval)
+
+

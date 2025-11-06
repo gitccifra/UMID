@@ -37,10 +37,10 @@ use dmstr\widgets\Alert;
 
 <footer class="main-footer">
     <div class="pull-right hidden-xs">
-        <b>Version</b> 2.0
+        <b>Version</b> 1.0
     </div>
-    <strong>Copyright &copy; 2018 <a href = "#">Department of the Interior and Local Government XI</a>.</strong> All rights
-    reserved.
+    <strong>Copyright &copy; 2018 <a href = "#">Tagum Cooperative</a>.</strong> All rights
+    reserved. <small>This Facility is powered by <b>TC ICT</b></small>
 </footer>
 
 <div class='control-sidebar-bg'></div>

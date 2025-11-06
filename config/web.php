@@ -51,6 +51,7 @@ $config = [
 			 ],
 		],  */
         'db' => require(__DIR__ . '/db.php'),
+    	'db_cac' => require(__DIR__ . '/db_cac.php'),
         
         'urlManager' => [
             'enablePrettyUrl' => true,
@@ -66,7 +67,7 @@ $config = [
         ]
 	],
 	
-    'as beforeRequest' => [  //if guest user access site so, redirect to login page.
+   /* 'as beforeRequest' => [  //if guest user access site so, redirect to login page.
         'class' => 'yii\filters\AccessControl',
         'rules' => [
             [
@@ -78,7 +79,7 @@ $config = [
                 'roles' => ['@'],
             ],
         ],
-    ],
+    ], */
     'params' => $params,
 ];
 

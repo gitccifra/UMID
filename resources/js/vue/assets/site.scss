@@ -134,11 +134,12 @@ ul.material-pagination{
 .el-form{
 
   .el-form-item{
-    margin-bottom: 20px !important;
+    margin-bottom: 15px !important;
   }
 
   .el-form-item__label{
     text-align: left;
+    font-size: 12px;
   }
 
   .el-select{
@@ -149,6 +150,7 @@ ul.material-pagination{
     width : 100%;
 
     input{
+     
       text-align: left;
     }
   }
@@ -157,6 +159,19 @@ ul.material-pagination{
     width : 100%;
   }
 } 
+
+.second-spans{
+padding-left:5px;
+}
+
+
+.custom-harold{
+
+  .el-card__body{
+    padding-top:5px;
+  }
+ 
+}
 
 .box-content{
   word-wrap: break-word;

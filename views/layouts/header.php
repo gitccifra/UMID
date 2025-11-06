@@ -5,22 +5,33 @@ use yii\helpers\Html;
 /* @var $content string */
 ?>
 
+
+
 <header class="main-header">
 
-    <?= Html::a('<span class="logo-mini"><img src = "'. Yii::$app->request->baseUrl . '/images/coop_logo.png" /></span><span class="logo-lg"><img src = "'. Yii::$app->request->baseUrl . '/images/coop_logo.png" /> DILG-XI EMPC</span>', Yii::$app->homeUrl, ['class' => 'logo']) ?>
+    <?= Html::a('<span class="logo-mini"><img src = "'. Yii::$app->request->baseUrl . '/images/coop_logo.png" /></span><span class="logo-lg"><img src = "'. Yii::$app->request->baseUrl . '/images/coop_logo.png" /> <b>UMID|</b>Facility</span>', Yii::$app->homeUrl, ['class' => 'logo']) ?>
     <?php
     if(!Yii::$app->user->isGuest){
         ?>
+        
+       
 
-    <nav class="navbar navbar-static-top" role="navigation">
-
-        <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button">
-            <span class="sr-only">Toggle navigation</span>
-        </a>
-        <?php
-        echo yii\bootstrap\Nav::widget(
+ <nav class="navbar navbar-default navbar-static-top">
+      <div class="container">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+            <span class="sr-only">Toggle navigationxx</span>
+            <span class="icon-bar" style="background-color: white;"></span>
+            <span class="icon-bar" style="background-color: white;"></span>
+            <span class="icon-bar" style="background-color: white;"></span>
+          </button>
+      
+        </div>
+        <div id="navbar" class="navbar-collapse collapse">
+           <?php
+          echo yii\bootstrap\Nav::widget(
             [
-                'options' => ['class' => 'nav navbar-nav'],
+                'options' => ['class' => 'nav navbar-nav treeview'],
                 'items' => [
                     [
                         'label'     => 'Home',
@@ -29,99 +40,95 @@ use yii\helpers\Html;
                     [
                         'label'     => 'Profile',
                         'url'       => '#', 
-                        'visible'   => \Yii::$app->user->identity->level_id <= 5
+                        'visible'   => false
                     ],
                     [
-                        'label'     => 'Member',
+                        'label'     => 'Members',
                         'items'      => [
                             [
                                 'label'     => 'List', 
-                                'url'       => ['member/user/list'], 
-                                'visible'   => true
+                            		'url'       => ['umidheader/index'],
+                            		'visible'   => true,
                             ],
                             [
                                 'label'     => 'Create', 
-                                'url'       => ['member/user/create'], 
+                            	'url'       => ['umidheader/create'],
                                 'visible'   => true
                             ],
 
                         ],
-                        'visible'   => \Yii::$app->user->identity->level_id == 1
+                        'visible'   => true
                     ],
+                		[
+                				'label'     => 'Membership Transaction',
+                				'items'      => [
+                						[
+                								'label'     => 'Application for Transfer',
+                								'url'       => ['member/user/create'],
+                								'visible'   => true,
+                						],
+                						[
+                								'label'     => 'Withdrawal of Membership',
+                								'url'       => ['member/user/create'],
+                								'visible'   => true
+                						],
+                						
+                				],
+                				'visible'   => false
+                		],
                     [
-                        'label'     => 'Accounts',
-                        'url'       => '#', 
-                        'visible'   => \Yii::$app->user->identity->level_id == 1
+                        'label'     => 'Requests for Approval',
+                    	
+                    	'items'      => [
+                    				[
+                    						'label'     => 'Profile Updates',
+                    						'url'       => ['umidheader/view-header-update'],
+                    						'visible'   => true,
+                    				],
+                    				[
+                    						'label'     => 'Branch Transaction Updates',
+                    						'url'       => ['umidheader/show-branch-updates'],
+                    						'visible'   => true
+                    				],
+                    				
+                    		],
+                        'visible'   => true
                     ],
-                    [
-                        'label'     => 'Loan Products',
-                        'url'       => '#', 
-                        'visible'   => \Yii::$app->user->identity->level_id == 1
-                    ],
-                    [
-                        'label'     => 'Reports',
-                        'url'       => '#', 
-                        'visible'   => \Yii::$app->user->identity->level_id == 1
-                    ],
+                    // [
+                    //     'label'     => 'User Logs',
+                    //     'url'       => ['umidheader/user-logs']
+                    // ],
+                  
                 ],
             ]
-        );
+        ); 
         ?>
-
-        <div class="navbar-custom-menu">
+        
+        <div class="navbar-custom-menu" style="float:right; ">
 
             <ul class="nav navbar-nav">
 
                 <!-- Tasks: style can be found in dropdown.less -->
-                <li class="dropdown tasks-menu">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">
-                        <i class="fa fa-flag-o"></i>
-                        <span class="label label-danger"></span>
-                    </a>
-                    <ul class="dropdown-menu">
-                        <li class="header">Important Notice</li>
-                        <li>
-                            <!-- inner menu: contains the actual data -->
-                            <ul class="menu">
-                                <li><!-- Task item -->
-                                    <a href="#">
-                                        <h3>
-                                            Loan Overdue
-                                            <small class="pull-right">April 1, 2018</small>
-                                        </h3>
-                                        <div class="progress xs">
-                                            <div class="progress-bar progress-bar-aqua" style="width: 20%"
-                                                 role="progressbar" aria-valuenow="20" aria-valuemin="0"
-                                                 aria-valuemax="100">
-                                                <span class="sr-only">20% Complete</span>
-                                            </div>
-                                        </div>
-                                    </a>
-                                </li>
-                                <!-- end task item -->
-                            </ul>
-                        </li>
-                    </ul>
-                </li>
+              
                 <!-- User Account: style can be found in dropdown.less -->
 
                 <li class="dropdown user user-menu">
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">
-                        <div class = "user-image">
-                            <div class="circle-avatar" style = "background-image : url('<?= \Yii::$app->user->identity->member->image_path ?>')"></div>
-                        </div>
-                        <span class="hidden-xs"><?php echo  \Yii::$app->user->identity->member->first_name . " " . \Yii::$app->user->identity->member->last_name; ?></span>
+                       
+                           <?php echo '<img src = "'. Yii::$app->request->baseUrl . '/images/coop_logo.png" class="user-image" alt="user img" />' ?>
+                      
+                        <span class="hidden-xs"><?php echo  \Yii::$app->user->identity->username; ?></span>
                     </a>
                     <ul class="dropdown-menu">
                         <!-- User image -->
                         <li class="user-header">
-                            <div class = "dropdown-user-image">
-                                <div class="circle-avatar" style = "background-image : url('<?= \Yii::$app->user->identity->member->image_path ?>')"></div>
-                            </div>
+                            
+                               	<?php echo '<img src = "'. Yii::$app->request->baseUrl . '/images/coop_logo.png"  alt="user img" />' ?>
+                            
 
                             <p>
-                                <?php echo  \Yii::$app->user->identity->member->first_name . " " . \Yii::$app->user->identity->member->last_name; ?> - <?php echo  \Yii::$app->user->identity->member->memberType->description ?>
-                                <small>Member since <?php echo date("M d, Y", strtotime(\Yii::$app->user->identity->member->mem_date)); ?></small>
+                                 <?php echo  \Yii::$app->user->identity->full_name; ?>
+                                <small>Member since <?php echo date("M d, Y", strtotime('9/10/2018')); ?></small>
                             </p>
                         </li>
                         <!-- Menu Footer-->
@@ -129,6 +136,13 @@ use yii\helpers\Html;
                             <!--<div class="pull-left">
                                 <a href="#" class="btn btn-default btn-flat">Profile</a>
                             </div>-->
+                            <div class="pull-left">
+                            <?= Html::a(
+                                    'Change Password',
+                                    ['/site/change-password'],
+                                    ['data-method' => 'post', 'class' => 'btn btn-default btn-flat']
+                                ) ?>
+                            </div>
                             <div class="pull-right">
                                 <?= Html::a(
                                     'Sign out',
@@ -139,9 +153,39 @@ use yii\helpers\Html;
                         </li>
                     </ul>
                 </li>
+                <li>
+			            <a href="#" data-toggle="control-sidebar"><i class="fa fa-"></i></a>
+			    </li>
             </ul>
         </div>
+        
+        
+
+        </div><!--/.nav-collapse -->
+      </div>
     </nav>
-    <?php }
+    
+   <?php }
+    
+    else
+    {
+    ?>
+     <nav class="navbar navbar-fixed-top" role="navigation">
+     	 <?php
+        echo yii\bootstrap\Nav::widget(
+            [
+                'options' => ['class' => 'nav navbar-nav treeview'],
+                'items' => [
+                    [
+                        'label'     => 'Login',
+                    	'url'       => ['site/login']
+                    ],
+                	]
+            ]);
+                		?>
+     </nav>
+    
+    <?php 
+    }
     ?>
 </header>
